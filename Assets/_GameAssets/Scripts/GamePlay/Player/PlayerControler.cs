@@ -61,11 +61,7 @@ public class PlayerControler : MonoBehaviour
             _isSliding = false;
             Debug.Log("player Moving");
         }
-        else
-        {
-
-        }
-        if (Input.GetKey(_jumpKey) && _canJump && IsGrounded())
+        else if (Input.GetKey(_jumpKey) && _canJump && IsGrounded())
         {
             _canJump = false;
             PlayerJumpMoment();
@@ -74,15 +70,15 @@ public class PlayerControler : MonoBehaviour
         }
     }
     
-
+    
     
     private void SetPlayerMoment()
     {
         _momentDirection = _oriantationTransform.forward * _verticalInput
             + _oriantationTransform.right * _horizontalInput;
 
-         if (_isSliding)
-         {
+        if (_isSliding)
+        {
             _PlayerRigidbody.AddForce(_momentDirection.normalized * _momentSpeed * _slideMultiplier , ForceMode.Force);
         }
         else
