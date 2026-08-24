@@ -194,6 +194,7 @@ GameObject:
   m_Component:
   - component: {fileID: 653459713}
   - component: {fileID: 653459714}
+  - component: {fileID: 653459715}
   - component: {fileID: 653459712}
   - component: {fileID: 653459711}
   m_Layer: 0
@@ -288,7 +289,9 @@ MonoBehaviour:
   _jumpKey: 32
   _jumpForce: 8
   _canJump: 1
-  _JumpCoolDown: 1
+  _JumpCoolDown: 0.5
+  _airMultipler: 0.2
+  _airDrag: 0.75
   _playerHeight: 1
   _graundLayer:
     serializedVersion: 2
@@ -297,6 +300,18 @@ MonoBehaviour:
   _slideKey: 113
   _slideMultiplier: 2
   _slideDrag: 2
+--- !u!114 &653459715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653459710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d962834929aaf746a6584c69d6c5cdb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
