@@ -193,6 +193,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 653459713}
+  - component: {fileID: 653459716}
   - component: {fileID: 653459714}
   - component: {fileID: 653459715}
   - component: {fileID: 653459712}
@@ -312,6 +313,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d962834929aaf746a6584c69d6c5cdb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &653459716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653459710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a411d0c2f1d2484ba1923429380bf9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PlayerAnimation: {fileID: 919132148035879625}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1221,7 +1235,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3571620134210310958}
   m_Layer: 0
-  m_Name: root
+  m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1236,6 +1250,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 543450652578306162}
+  - component: {fileID: 919132148035879625}
   m_Layer: 0
   m_Name: PlayerVisual
   m_TagString: Untagged
@@ -1243,6 +1258,27 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!95 &919132148035879625
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919132148035879624}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0f4d84c15e5637f459f5b80cd4203531, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &1706136846027091439
 Transform:
   m_ObjectHideFlags: 0

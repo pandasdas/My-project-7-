@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Serialization;
@@ -5,6 +6,7 @@ using UnityEngine;
 
 public class PlayerControler : MonoBehaviour
 {
+    public event Action OnPlayerJump;
     //REFERANCES
     // (KARAKTER HAREKETLERÝ PARÇALARI
     [Header("PlayerMove")]
@@ -61,12 +63,12 @@ public class PlayerControler : MonoBehaviour
         if (Input.GetKeyDown(_slideKey))
         {
             _isSliding = true;
-            Debug.Log("Player Sliding");
+            
         }
         else if (Input.GetKeyDown(_momentKey))
         {
             _isSliding = false;
-            Debug.Log("player Moving");
+           
         }
         else if (Input.GetKey(_jumpKey) && _canJump && IsGrounded())
         {
@@ -127,6 +129,8 @@ public class PlayerControler : MonoBehaviour
     }
     private void PlayerJumpMoment()
     {
+        
+        OnPlayerJump?.Invoke();
         _PlayerRigidbody.velocity = new Vector3(_PlayerRigidbody.velocity.x, 0f, _PlayerRigidbody.velocity.z);
         _PlayerRigidbody.AddForce(transform.up * _jumpForce, ForceMode.Impulse);
     }
