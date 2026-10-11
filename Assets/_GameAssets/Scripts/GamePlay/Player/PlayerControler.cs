@@ -36,13 +36,15 @@ public class PlayerControler : MonoBehaviour
     [SerializeField] private float _slideDrag;
     private bool _isSliding;
     private StateController _stateController;
-    //UNÝTTFONKSÝYONLARSS
+    private float _startingMomentSpeed, _startingJumpForce;
     private void Awake()
     {
         _stateController = GetComponent<StateController>();
         _PlayerRigidbody = GetComponent<Rigidbody>();
         _PlayerRigidbody.freezeRotation = true;
 
+        _startingMomentSpeed = _momentSpeed;
+        _startingJumpForce = _jumpForce;
     }
     private void FixedUpdate()
     {
@@ -55,7 +57,7 @@ public class PlayerControler : MonoBehaviour
         setInputs();
         SetPlayerDrag();
     }
-    //CODER FONKSÝYONLARSS  
+
     private void setInputs()
     {
         _horizontalInput = Input.GetAxisRaw("Horizontal");
@@ -63,12 +65,12 @@ public class PlayerControler : MonoBehaviour
         if (Input.GetKeyDown(_slideKey))
         {
             _isSliding = true;
-            
+
         }
         else if (Input.GetKeyDown(_momentKey))
         {
             _isSliding = false;
-           
+
         }
         else if (Input.GetKey(_jumpKey) && _canJump && IsGrounded())
         {
@@ -79,30 +81,30 @@ public class PlayerControler : MonoBehaviour
         }
     }
 
-        private void SetStates()
-        {
-            var isSlinding = IsSlinding();
-            var momentDirection = MomentDirection();
-            var IsGraunded = IsGrounded();
-            var currentState = _stateController.GetCurrentState();
-                   
+    private void SetStates()
+    {
+        var isSlinding = IsSlinding();
+        var momentDirection = MomentDirection();
+        var IsGraunded = IsGrounded();
+        var currentState = _stateController.GetCurrentState();
+
 
         var newState = currentState switch
-            {
-                _ when momentDirection == Vector3.zero && IsGraunded && !isSlinding => PlayerState.Idle,
-                _ when momentDirection != Vector3.zero && IsGraunded && !isSlinding => PlayerState.Move,
-                _ when momentDirection != Vector3.zero && IsGraunded && isSlinding => PlayerState.Slide,
-                _ when momentDirection == Vector3.zero && IsGraunded && isSlinding => PlayerState.SlideIdle,
-                _ when !_canJump && !IsGraunded => PlayerState.jump,
-                _ => currentState
+        {
+            _ when momentDirection == Vector3.zero && IsGraunded && !isSlinding => PlayerState.Idle,
+            _ when momentDirection != Vector3.zero && IsGraunded && !isSlinding => PlayerState.Move,
+            _ when momentDirection != Vector3.zero && IsGraunded && isSlinding => PlayerState.Slide,
+            _ when momentDirection == Vector3.zero && IsGraunded && isSlinding => PlayerState.SlideIdle,
+            _ when !_canJump && !IsGraunded => PlayerState.jump,
+            _ => currentState
 
-            };
-            if (newState != currentState)
-            {
-                _stateController.ChangeState(newState);
-            }   
-                
+        };
+        if (newState != currentState)
+        {
+            _stateController.ChangeState(newState);
         }
+
+    }
     private Vector3 MomentDirection()
     {
         return _momentDirection.normalized;
@@ -120,7 +122,7 @@ public class PlayerControler : MonoBehaviour
 
             PlayerState.jump => _airMultipler,
 
-             _ => 1f
+            _ => 1f
 
         };
         _PlayerRigidbody.AddForce(_momentDirection.normalized * _momentSpeed * _slideMultiplier, ForceMode.Force);
@@ -129,7 +131,7 @@ public class PlayerControler : MonoBehaviour
     }
     private void PlayerJumpMoment()
     {
-        
+
         OnPlayerJump?.Invoke();
         _PlayerRigidbody.velocity = new Vector3(_PlayerRigidbody.velocity.x, 0f, _PlayerRigidbody.velocity.z);
         _PlayerRigidbody.AddForce(transform.up * _jumpForce, ForceMode.Impulse);
@@ -138,6 +140,8 @@ public class PlayerControler : MonoBehaviour
     {
         _canJump = true;
     }
+    #region ÞirketElemanlarý
+
     private bool IsGrounded()
     {
         return Physics.Raycast(transform.position, Vector3.down, _playerHeight * 0.5f + 0.2f, _graundLayer);
@@ -158,7 +162,7 @@ public class PlayerControler : MonoBehaviour
 
 
         };
-      
+
     }
     private void LimitPlayerSpeed()
     {
@@ -175,7 +179,25 @@ public class PlayerControler : MonoBehaviour
         return _isSliding;
     }
 
-
+    public void SetMomentSPeed(float speed, float duration)
+    {
+        _momentSpeed += speed;
+        Invoke(nameof(ResetMomentSpeed), duration);
+    }
+    private void ResetMomentSpeed()
+    {
+        _momentSpeed = _startingMomentSpeed;
+    }
+    public void setJumpForce(float force, float duration)
+    {
+        _jumpForce += force;
+        Invoke(nameof(ResetJumpForce),duration);
+    }
+    private void ResetJumpForce()
+    {
+        _jumpForce = _startingJumpForce;
+    }
+    #endregion
 
 
 
