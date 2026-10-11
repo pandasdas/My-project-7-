@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HolyWheatCollectible : MonoBehaviour
+public class HolyWheatCollectible : MonoBehaviour , ICollectible
 {
     [SerializeField] private PlayerControler _playerController;
     [SerializeField] private float _forceIncrease;

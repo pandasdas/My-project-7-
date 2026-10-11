@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GoldWheatCollectible : MonoBehaviour
+public class GoldWheatCollectible : MonoBehaviour , ICollectible
 {
     [SerializeField] private PlayerControler _playerController;
     [SerializeField] private float _momentIncreaseSpeed;

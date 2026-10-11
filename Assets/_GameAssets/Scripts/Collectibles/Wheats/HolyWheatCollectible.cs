@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RottenWheatCollectible : MonoBehaviour
+public class RottenWheatCollectible : MonoBehaviour , ICollectible
 {
     [SerializeField] private PlayerControler _playerController;
     [SerializeField] private float _momentDecreaseSpeed;

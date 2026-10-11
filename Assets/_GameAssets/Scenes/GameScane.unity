@@ -242,7 +242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae3c0ed3566b3f844a4dbf8e0b8a88d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerController: {fileID: 0}
+  _playerController: {fileID: 653459718}
   _momentDecreaseSpeed: 8
   _resetBoostDuration: 5
 --- !u!1 &394478554
@@ -317,10 +317,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.23785084
-  m_Height: 0.9009305
+  m_Radius: 0.3190397
+  m_Height: 0.9386255
   m_Direction: 1
-  m_Center: {x: -0.015, y: -0.04, z: 0}
+  m_Center: {x: 0.011096418, y: 0.007843524, z: 0}
 --- !u!54 &653459712
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -415,7 +415,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _momentSpeed: 40
-  _oriantationTransform: {fileID: 0}
+  _oriantationTransform: {fileID: 745721063}
   _momentKey: 101
   _jumpKey: 32
   _jumpForce: 8
@@ -1471,7 +1471,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5634dae79d8e2a946bc0c6af204f6fe9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerController: {fileID: 0}
+  _playerController: {fileID: 653459718}
   _forceIncrease: -25
   _resetBoostDuration: 5
 --- !u!1 &1811391196
