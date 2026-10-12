@@ -242,9 +242,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae3c0ed3566b3f844a4dbf8e0b8a88d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _WheatDesingSO: {fileID: 0}
   _playerController: {fileID: 653459718}
-  _momentDecreaseSpeed: 8
-  _resetBoostDuration: 5
 --- !u!1 &394478554
 GameObject:
   m_ObjectHideFlags: 0
@@ -614,9 +613,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99e3fb88adb0908459de3d21f7f645df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _WheatDesingSO: {fileID: 11400000, guid: 8aefde9c7537c1743bf058e5b271f671, type: 2}
   _playerController: {fileID: 653459718}
-  _momentIncreaseSpeed: 15
-  _resetBoostDuration: 5
 --- !u!1 &745721062
 GameObject:
   m_ObjectHideFlags: 0
@@ -1471,6 +1469,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5634dae79d8e2a946bc0c6af204f6fe9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _WheatDesingSO: {fileID: 0}
   _playerController: {fileID: 653459718}
   _forceIncrease: -25
   _resetBoostDuration: 5
