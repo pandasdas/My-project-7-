@@ -200,7 +200,10 @@ public class PlayerControler : MonoBehaviour
     #endregion
 
 
-
+    public Rigidbody GetPlayerRigidbody()
+    {
+        return _PlayerRigidbody;
+    }
 
 
 
